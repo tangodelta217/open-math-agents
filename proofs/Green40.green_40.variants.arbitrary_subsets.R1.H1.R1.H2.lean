@@ -1,4 +1,0 @@
-import OMAReductions.R_Green40_green_40_variants_arbitrary_subsets_R1_H1_R1
-
-theorem OMA.solution : OMA.R_Green40_green_40_variants_arbitrary_subsets_R1_H1_R1.H2 :=
-  OMA.R_Green40_green_40_variants_arbitrary_subsets_R1_H1_R1.padded_volume_bound

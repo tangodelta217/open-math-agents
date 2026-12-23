@@ -1,0 +1,86 @@
+version: "v0.4"
+project:
+  name: "Elliptic threefold counterexample to a formalized cotangent-bundle conjecture"
+  description: >-
+    A Lean formal refutation of the statement asserting that a compact connected
+    complex manifold not of general type with weakly semiample cotangent bundle
+    has infinite fundamental group. The proof constructs a principal elliptic
+    bundle over a perturbed diagonal surface, establishes base-point freeness
+    and a vertical kernel for pluricanonical ratios, and proves finiteness of its
+    fundamental group using two independent fiber-period relations.
+  authors:
+    - "Mariano Millañanco (@tangodelta217)"
+    - "@samuelmichelich (original Lean statement)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mariano Millañanco (@tangodelta217)"
+classification:
+  arxiv: ["math.AG", "math.CV"]
+  msc2020: ["32J18", "32L05", "14J30", "55Q05", "03B35"]
+sources:
+  - title: "Refutation of the formal statement of Esposito–Mistretta's Conjecture 5.7 (Left to Solve receipt 101852)"
+    type: "original-proof"
+    relationship: "other"
+    authors: ["Mariano Millañanco"]
+    id: "https://lefttosolve.com/r/101852"
+    note: "The result was generated using Codex and first publicly submitted 13 December 2026; no claim of mathematical priority or independent novelty is made."
+  - title: "On semiample vector bundles and parallelizable compact complex manifolds"
+    authors: ["Francesco Esposito", "Ernesto C. Mistretta"]
+    id: "arXiv:2406.04139v2"
+    location: "https://arxiv.org/abs/2406.04139v2"
+    type: "article"
+    relationship: "background"
+    note: "Conjecture 5.7, interpreted consistently with the abstract, Remark 5.9 and Theorem 5.13(ii). The displayed conjecture reverses the inequality."
+  - title: "Quasi-positive orbifold cotangent bundles: Pushing further an example by Junjiro Noguchi"
+    authors: ["Lionel Darondeau", "Erwan Rousseau"]
+    location: "https://epiga.episciences.org/13345/pdf"
+    type: "article"
+    relationship: "background"
+  - title: "Non-Kähler Calabi-Yau manifolds and holomorphic geometric structures"
+    authors: ["Indranil Biswas", "Sorin Dumitrescu"]
+    id: "arXiv:2511.10139v2"
+    location: "https://arxiv.org/abs/2511.10139v2"
+    type: "article"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/tree/a227c9d968625118054d8e444adcea28acc39179"
+    relationship: "adapts"
+    note: "Original formal statement (credited @samuelmichelich) and refutation (credited @tangodelta217); both are preserved, with module-system adaptation and splitting."
+status:
+  scope: >-
+    The exact formal proposition checked by Left to Solve, as an explicit
+    negation, using chartwise definitions. This is not a claim about the
+    literally reversed inequality, and does not establish a refutation within
+    the Kähler or projective subclass. Faithfulness to the classical
+    geometric notions and novelty remain subject to independent review.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 (reported to Left to Solve)", "ChatGPT (module port)"]
+      framework: "OpenAI Codex and ChatGPT"
+      tool_setup: "Lean/Mathlib, Lean kernel checks, Codex agent, module-system port and Comparator."
+      cost:
+        wall_time: "Original workflow not tracked precisely."
+        spend_usd: "subscription-based; not tracked separately"
+        hardware: "Windows local machine; cloud environment for port"
+      prompting_notes: "Search and solve selected research problems from Left to Solve; formalize a counterexample and verify in Lean."
+  spend_usd: "subscription-based; not tracked separately"
+  notes: "AI-assisted proof development; no assertion of a human-written proof. The public original proof already carries credit to the GitHub contributor."
+fidelity:
+  divergences: "The displayed inequality in the source is reversed; this uses the interpretation described by its abstract and surrounding results. The formal definitions are those of the original Left to Solve problem and their fidelity to classical definitions awaits independent review. The module port changes representation of the admitted conjecture to a proposition definition with the same body."
+review:
+  status: "machine-checked original; independent semantic and novelty review pending"
+  reviewers: ["Left to Solve automated Lean checker"]
+  notes: "Receipt 101852 was credited on 21 December 2026; not yet recognized as an independently reviewed resolution of the original mathematical problem."
+alignment:
+  namespace: "OMA"
+  statements:
+    - source: "Esposito–Mistretta, Conjecture 5.7 (interpretation in abstract)"
+      lean: "OMA.disproof"
+      module: "Solution"
+      status: "adapted"
+      note: "Refutation of the exact Left to Solve proposition, not the literal reversed inequality."
+acknowledgements: "Mathlib, Lean, Left to Solve, @samuelmichelich for the original formal statement, and OpenAI Codex."
